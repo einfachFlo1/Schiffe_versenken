@@ -1,19 +1,19 @@
 public class PowerUp_Base extends Base {
-    int                     amount;
-    int                     cooldown;
+    protected int           amount;
+    protected int           cooldown;
     protected boolean       suppress;
     public PowerUp_Base     pu1;
     public PowerUp_Base     pu2;
     public PowerUp_Base     pu3;
 
-    PU_MultiHit     multiHit;
+    PU_MultiHit multiHit;
     PU_Shield       shield;
-    PU_FragBomb     fragBomb;
+    PU_FragBomb fragBomb;
     PU_Torpedo      torpedo;
-    PU_JammingDev   jammingDev;
+    PU_JammingDev jammingDev;
     PU_Search       search;
-    PU_Minefield    minefield;
-    PU_Critical     critical;
+    PU_Minefield minefield;
+    PU_Critical critical;
     PU_Relocate     relocate;
 
     public PowerUp_Base() {}

@@ -15,37 +15,37 @@ public class Printer extends Thread{
     private static final String WHITE_BACK  = "\u001B[47m";
 
     //Game Pieces (Interchangeable)
-    static final char hit                   = '⊗';
-    static final char miss                  = '≈';
-    static final char pieces                = '■';
-    static final char shield                = '▽';
-    static final char mines                 = '✶';
+    protected static final char hit                   = '⊗';
+    protected static final char miss                  = '≈';
+    protected static final char pieces                = '■';
+    protected static final char shield                = '▽';
+    protected static final char mines                 = '✶';
 
     //Constants
-    static final char bombHit               = '$';
-    static final char empty                 = ' ';
-    static final String dismiss             = "-";
-    static final String hitSignal           = "X";
-    static final String destroyedSignal     = "XX";
-    static final String shieldSignal        = "S";
-    static final String missSignal          = "O";
-    static final String cont                = "C";
-    static final String end                 = "L";
-    static final String torpedo             = "torpedo";
-    static final String fragBomb            = "fragBomb";
-    static final String search              = "search";
-    static final String jamming             = "jam";
-    static final String multi               = "multi";
-    static final String critical            = "critical";
-    static final String relocate            = "relocate";
-    static final String mine                = "mine";
+    protected static final char bombHit               = '$';
+    protected static final char empty                 = ' ';
+    protected static final String dismiss             = "-";
+    protected static final String hitSignal           = "X";
+    protected static final String destroyedSignal     = "XX";
+    protected static final String shieldSignal        = "S";
+    protected static final String missSignal          = "O";
+    protected static final String cont                = "C";
+    protected static final String end                 = "L";
+    protected static final String torpedo             = "torpedo";
+    protected static final String fragBomb            = "fragBomb";
+    protected static final String search              = "search";
+    protected static final String jamming             = "jam";
+    protected static final String multi               = "multi";
+    protected static final String critical            = "critical";
+    protected static final String relocate            = "relocate";
+    protected static final String mine                = "mine";
 
     //Print strings
-    String errorMess                        = "An error occurred.";
-    String hitMess                          = "Hit!";
-    String missedMess                       = "Missed!";
-    String notValidMess                     = "Invalid input.";
-    String pUUsed                           = "A powerUp has been used.";
+    protected String errorMess                        = "An error occurred.";
+    protected String hitMess                          = "Hit!";
+    protected String missedMess                       = "Missed!";
+    protected String notValidMess                     = "Invalid input.";
+    protected String pUUsed                           = "A powerUp has been used.";
 
     public Printer(Base engine) {
         this.engine = engine;
