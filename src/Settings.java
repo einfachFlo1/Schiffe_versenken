@@ -21,7 +21,7 @@ public class Settings extends Base {
         int id3;
         if (!this.powerUps) {
             base.printer.printPowerUpSelection();
-            System.out.print("Choose your powerUps by entering its ID:\nI:   - ");
+            System.out.print("Choose your three powerUps by entering its ID:\nI:   - ");
             do id1 = scan.nextInt();
             while (id1 < '1' || id1 > '9' );
             base.powerUp.choosePowerUp(1, id1);

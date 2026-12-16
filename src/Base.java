@@ -183,7 +183,7 @@ public class Base extends Thread{
         String  inputStart;
         String  inputEnd;
         System.out.print("Now, place your ships. You can choose from:\n" + "1.) " + boat1 + "\n2.) " + boat2 + "\n3.) " + boat3 + "\n4.) " + boat4);
-        System.out.print("\nYou can place the ships by entering the start- and end position: ");
+        System.out.print("\nYou can place the ships by entering the start- and end position separately: ");
         while (!boat1.equals(Printer.dismiss) || !boat2.equals(Printer.dismiss) || !boat3.equals(Printer.dismiss) || !boat4.equals(Printer.dismiss)) {                                  //loops, while not all boats are placed
             inputStart   = scan.next();
             inputEnd     = scan.next();
