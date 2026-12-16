@@ -55,7 +55,7 @@ public class PU_JammingDev extends PowerUp_Base {
             case 4:
                 if (base.powerUp.pu1.amount > 0) {
                     base.powerUp.pu2.amount--;
-                    base.attack("");
+                    base.defend("");
                     return true;}
             case 5:
                 if (base.powerUp.pu1.amount > 0) {

@@ -23,7 +23,7 @@ public class PU_Relocate extends PowerUp_Base {
         return false;
     }
     public boolean  attack(String input)    {
-        if (amount == 0 || cooldown < 0)
+        if (amount <= 0 || cooldown > 0)
             return false;
         System.out.println("Which ship do you want to relocate?");
         String ship = scan.next();

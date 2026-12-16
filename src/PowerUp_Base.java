@@ -126,7 +126,7 @@ public class PowerUp_Base extends Base {
         pu2.printMessage();
         System.out.print("\n(3) ");
         pu3.printMessage();
-        System.out.println("(default num) back to regular attack");
+        System.out.println("\n(default num) back to regular attack");
     }
     public boolean      isSuppressed()                  {
         if  (pu1.isSuppressed() || pu2.isSuppressed() || pu3.isSuppressed()) {

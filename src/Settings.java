@@ -22,16 +22,19 @@ public class Settings extends Base {
         if (!this.powerUps) {
             base.printer.printPowerUpSelection();
             System.out.print("Choose your powerUps by entering its ID:\nI:   - ");
-            id1 = scan.nextInt();
+            do id1 = scan.nextInt();
+            while (id1 < '1' || id1 > '9' );
             base.powerUp.choosePowerUp(1, id1);
             System.out.print("II:  - ");
-            id2 = scan.nextInt();
+            do id2 = scan.nextInt();
+            while (id2 < '1' || id2 > '9' );
             while (id2 == id1) {
                 System.out.print("IDs can only be used once\nII:  - ");
                 id2 = scan.nextInt();}
             base.powerUp.choosePowerUp(2, id2);
             System.out.print("III: - ");
-            id3 = scan.nextInt();
+            do id3 = scan.nextInt();
+            while (id3 < '1' || id3 > '9' );
             while (id3 == id1 || id3 == id2) {
                 System.out.print("IDs can only be used once\nIII: - ");
                 id3 = scan.nextInt();}
