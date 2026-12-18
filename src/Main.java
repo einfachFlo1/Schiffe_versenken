@@ -5,5 +5,7 @@ public class Main {
         //noinspection InstantiatingAThreadWithDefaultRunMethod
         Base map = new Base(true);
         map.gameBegin();
+        //System.out.println(Base.generatePos("g5", 3));
+
     }
 }

@@ -48,7 +48,7 @@ public class PU_Relocate extends PowerUp_Base {
                 System.out.println("Please enter a valid length.");
                 while (!validateInput(start) || !validateInput(end)) {start = scan.next();end = scan.next();}
                 continue;}
-            if (placeDots(transformSign(start.charAt(0)), transformSign(start.charAt(1)), transformSign(end.charAt(0)), transformSign(end.charAt(1))))
+            if (placeDots(transformSign(start.charAt(0)), transformSign(start.charAt(1)), transformSign(end.charAt(0)), transformSign(end.charAt(1)), false))
                 break;
             System.out.println("Please enter a valid Position.");
             while (!validateInput(start) || !validateInput(end)) {start = scan.next();end = scan.next();}}
@@ -88,7 +88,7 @@ public class PU_Relocate extends PowerUp_Base {
         char[][] copy = mapMe;
         mapMe = mapOrigin;
         mapOrigin = copy;
-        placeDots(transformSign(start.charAt(0)), transformSign(start.charAt(1)), transformSign(end.charAt(0)), transformSign(end.charAt(1)));
+        placeDots(transformSign(start.charAt(0)), transformSign(start.charAt(1)), transformSign(end.charAt(0)), transformSign(end.charAt(1)), false);
         copy = mapMe;
         mapMe = mapOrigin;
         mapOrigin = copy;

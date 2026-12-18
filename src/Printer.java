@@ -196,4 +196,9 @@ public class Printer extends Thread{
             }
         }
     }
+
+    public void printSuppressed(String print, boolean suppressed) {
+        if (!suppressed)
+            System.out.println(print);
+    }
 }

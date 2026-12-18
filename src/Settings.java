@@ -61,7 +61,7 @@ public class Settings extends Base {
     public void     setShips(char[][] ships)            {
         if (!this.ships) {
             int[] boats = setShipDistribution(new int[4]);
-            base.placePieces(buildBoat(boats[0]), buildBoat(boats[1]), buildBoat(boats[2]), buildBoat(boats[3]));
+            base.placePieces(buildBoat(boats[0]), buildBoat(boats[1]), buildBoat(boats[2]), buildBoat(boats[3]), false);
         } else
             base.mapMe = ships;
         base.powerUp.mapOrigin = base.mapMe;

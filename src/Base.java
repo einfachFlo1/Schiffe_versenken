@@ -161,6 +161,38 @@ public class Base extends Thread{
             return (sign - 65);
         return 0;
     }
+    private String      generatePos(String start, int length) {
+        if (start.equals("-")) {
+            return "" + (char)(((int)(Math.random()*10)) + 97) + (char)(((int)(Math.random()*10)) + 48);
+        } else {
+            while (true)
+                switch (((int) (Math.random() * 10)) % 4) {
+                    case 0:
+                        if (start.charAt(0) - length > 'a')
+                            return "" + (char)(start.charAt(0) - length) + start.charAt(1);
+                    case 1:
+                        if (start.charAt(0) + length < 'i')
+                            return "" + (char)(start.charAt(0) + length) + start.charAt(1);
+                    case 2:
+                        if (start.charAt(1) - length > '0')
+                            return "" + start.charAt(0) + (char)(start.charAt(1) - length);
+                    case 3:
+                        if (start.charAt(1) + length < '9')
+                            return "" + start.charAt(0) + (char)(start.charAt(1) + length);
+                    default:
+                        System.out.println(start + "    " + length);
+                }
+        }
+    }
+    private int         getLength(String boat1, String boat2, String boat3, String boat4) {
+        return switch (((int) (Math.random() * 10)) % 4) {
+            case 0 -> (int)boat1.chars().filter(c -> c == Printer.pieces).count() - 1;
+            case 1 -> (int)boat2.chars().filter(c -> c == Printer.pieces).count() - 1;
+            case 2 -> (int)boat3.chars().filter(c -> c == Printer.pieces).count() - 1;
+            case 3 -> (int)boat4.chars().filter(c -> c == Printer.pieces).count() - 1;
+            default -> 0;
+        };
+    }
 
     //Placing ships
     private int         getID(String boat)                                                  {
@@ -178,44 +210,50 @@ public class Base extends Thread{
             return Printer.dismiss;
         return boat;
     }
-    public void         placePieces(String boat1, String boat2, String boat3, String boat4) {
+    public void         placePieces(String boat1, String boat2, String boat3, String boat4, boolean random) {
         int     id;
         String  inputStart;
         String  inputEnd;
-        System.out.print("Now, place your ships. You can choose from:\n" + "1.) " + boat1 + "\n2.) " + boat2 + "\n3.) " + boat3 + "\n4.) " + boat4);
-        System.out.print("\nYou can place the ships by entering the start- and end position separately: ");
+        printer.printSuppressed("Now, place your ships. You can choose from:\n" + "1.) " + boat1 + "\n2.) " + boat2 + "\n3.) " + boat3 + "\n4.) " + boat4, random);
+        printer.printSuppressed("\nYou can place the ships by entering the start- and end position separately: ", random);
         while (!boat1.equals(Printer.dismiss) || !boat2.equals(Printer.dismiss) || !boat3.equals(Printer.dismiss) || !boat4.equals(Printer.dismiss)) {                                  //loops, while not all boats are placed
-            inputStart   = scan.next();
-            inputEnd     = scan.next();
+            if (random) {
+                inputStart = generatePos("-", 0);
+                inputEnd = generatePos(inputStart, getLength(boat1, boat2, boat3, boat4));
+            } else {
+                inputStart   = scan.next();
+                inputEnd     = scan.next();
+            }
             if (validateInput(inputStart) && validateInput(inputEnd) && !(inputStart.charAt(0) != inputEnd.charAt(0) && inputStart.charAt(1) != inputEnd.charAt(1))) {                                                 //Checks distance between start and end, to identify the boat
                 id = 1 + Math.abs((transformSign(inputStart.charAt(0)) - transformSign(inputEnd.charAt(0))) - (transformSign(inputStart.charAt(1)) - transformSign(inputEnd.charAt(1))));
                 if (id == getID(boat1) && !boat1.equals(Printer.dismiss)) {
-                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1))))
+                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1)), random))
                         boat1 = Printer.dismiss;
                 } else if (id == getID(boat2) && !boat2.equals(Printer.dismiss)) {
-                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1))))
+                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1)), random))
                         boat2 = Printer.dismiss;
                 } else if (id == getID(boat3) && !boat3.equals(Printer.dismiss)) {
-                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1))))
+                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1)), random))
                         boat3 = Printer.dismiss;
                 } else if (id == getID(boat4) && !boat4.equals(Printer.dismiss)) {
-                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1))))
+                    if (placeDots(transformSign(inputStart.charAt(0)), transformSign(inputStart.charAt(1)), transformSign(inputEnd.charAt(0)), transformSign(inputEnd.charAt(1)), random))
                         boat4 = Printer.dismiss;
                 } else {
-                    System.out.println(printer.notValidMess);
-                    placePieces(boat1, boat2, boat3, boat4);
+                    printer.printSuppressed(printer.notValidMess, random);
+                    placePieces(boat1, boat2, boat3, boat4, random);
                     break;}
-                printer.printMap();
-                System.out.println("A ship has been placed!");
+                if (!random || !(!boat1.equals(Printer.dismiss) || !boat2.equals(Printer.dismiss) || !boat3.equals(Printer.dismiss) || !boat4.equals(Printer.dismiss)))
+                    printer.printMap();
+                printer.printSuppressed("A ship has been placed!", random);
             } else {
-                System.out.println("Invalid entry, please try again.");
-                placePieces(boat1, boat2, boat3, boat4);
+                printer.printSuppressed("Invalid entry, please try again.", random);
+                placePieces(boat1, boat2, boat3, boat4, random);
                 break;}
             if (!boat1.equals(boat2) || !boat1.equals(boat3) || !boat1.equals(boat4)) {
-                System.out.print("Still open:\n" + " 1.) " + boat1 + "\n 2.) " + boat2 + "\n 3.) " + boat3 + "\n 4.) " + boat4 + "\n");
-                System.out.print("place your next ship. ");}}
+                printer.printSuppressed("Still open:\n" + " 1.) " + boat1 + "\n 2.) " + boat2 + "\n 3.) " + boat3 + "\n 4.) " + boat4 + "\n", random);
+                printer.printSuppressed("place your next ship. ", random);}}
     }
-    protected boolean   placeDots(int start0, int start1, int end0, int end1)               {
+    protected boolean   placeDots(int start0, int start1, int end0, int end1, boolean random)               {
         int runV1 = start1;
         int runV2 = end1;
         int runH1 = start0;
@@ -231,7 +269,7 @@ public class Base extends Thread{
         for (; runH1 <= runH2; runH1++) {                                                                               //Checks, if boats are placeable
             for (; runV1 <= runV2; runV1++)
                 if (mapMe[runH1][runV1] != Printer.empty) {
-                    System.out.println(printer.notValidMess);
+                    printer.printSuppressed(printer.notValidMess, random);
                     return false;}
             runV1 = cpyV1;}
         runH1 = cpyH1;
