@@ -36,12 +36,12 @@ public class Base extends Thread{
 
     //Game loop
     public void         gameBegin()             {
-        System.out.println("The battle begins!\nthese are the battlefields:");
+        System.out.println("\nThe battle begins!\nthese are the battlefields:");
         printer.printMap();
+        settings.setRandoms();
         try {sleep(700);} catch (InterruptedException e) {throw new RuntimeException(e);}
         settings.setShips(new char[10][10]);
         settings.setPowerUp(powerUp);
-        printer.printMap();
         System.out.println("Let the battle begin!");
         try { sleep(700);} catch (InterruptedException e) {throw new RuntimeException(e);}
         if (network.role != 1) {                                                                                        //Condition deciding, who starts
@@ -81,14 +81,14 @@ public class Base extends Thread{
         }
 
     //Helper methods
-    private boolean     checkDestroyed(int x, int y)                {
+    private boolean     checkDestroyed(int x, int y)                                        {
         for (int outer = 0; outer < 10; outer++)
             for (int inner = 0; inner < 10; inner++)
                 if ((int) mapMe[outer][inner] == (int) mapMe[x][y] && (outer != x || inner != y))
                     return true;
         return false;
     }
-    protected boolean   placeAttack(int x, int y, boolean attack)   {
+    protected boolean   placeAttack(int x, int y, boolean attack)                           {
         if (attack) {
             String input = network.receiveSignal();
             switch (input) {
@@ -145,14 +145,14 @@ public class Base extends Thread{
                 return true;}}
         return false;
     }
-    protected boolean   validateInput(String input)                 {
+    protected boolean   validateInput(String input)                                         {
         return (input.length() == 2 && validateIsLetter(input.charAt(0)) && validateIsNumber(input.charAt(1)));
     }
-    protected boolean   validateIsNumber(char input)                {return (input >= 48 && input <= 57);}
-    protected boolean   validateIsLetter(char input)                {
+    protected boolean   validateIsNumber(char input)                                        {return (input >= 48 && input <= 57);}
+    protected boolean   validateIsLetter(char input)                                        {
         return (input >= 97 && input <= 106) || (input >= 65 && input <= 74);
     }
-    protected int       transformSign(char sign)                    {
+    protected int       transformSign(char sign)                                            {
         if (sign >= 48 && sign <= 57)
             return (sign - 48);
         else if (sign >= 97 && sign <= 106)
@@ -161,7 +161,7 @@ public class Base extends Thread{
             return (sign - 65);
         return 0;
     }
-    private String      generatePos(String start, int length) {
+    private String      generatePos(String start, int length)                               {
         if (start.equals("-")) {
             return "" + (char)(((int)(Math.random()*10)) + 97) + (char)(((int)(Math.random()*10)) + 48);
         } else {
@@ -179,12 +179,10 @@ public class Base extends Thread{
                     case 3:
                         if (start.charAt(1) + length < '9')
                             return "" + start.charAt(0) + (char)(start.charAt(1) + length);
-                    default:
-                        System.out.println(start + "    " + length);
                 }
         }
     }
-    private int         getLength(String boat1, String boat2, String boat3, String boat4) {
+    private int         getLength(String boat1, String boat2, String boat3, String boat4)   {
         return switch (((int) (Math.random() * 10)) % 4) {
             case 0 -> (int)boat1.chars().filter(c -> c == Printer.pieces).count() - 1;
             case 1 -> (int)boat2.chars().filter(c -> c == Printer.pieces).count() - 1;
@@ -195,13 +193,13 @@ public class Base extends Thread{
     }
 
     //Placing ships
-    private int         getID(String boat)                                                  {
+    private int         getID(String boat)                                                                  {
         String piece = Printer.pieces + "";
         if (boat.equals(Printer.dismiss))
             return 0;
         return boat.length() - boat.replace(piece, "").length();
     }
-    public String       buildBoat(int size)                                                 {
+    public String       buildBoat(int size)                                                                 {
         String boat = Printer.pieces  + " | " +  Printer.pieces;
         for (int counter = 2; counter < size; counter++)
             //noinspection StringConcatenationInLoop
